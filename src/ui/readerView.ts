@@ -112,19 +112,22 @@ export class ReaderView {
           </div>
 
           <div class="controls-row">
-            <div class="wpm-group">
-              <button id="btn-wpm-slower" type="button" class="ctrl-btn ctrl-btn-sm">−</button>
-              <span id="wpm-badge" class="wpm-badge">120 WPM</span>
-              <button id="btn-wpm-faster" type="button" class="ctrl-btn ctrl-btn-sm">+</button>
+            <div class="controls-left">
+              <div class="wpm-group">
+                <button id="btn-wpm-slower" type="button" class="ctrl-btn ctrl-btn-sm">−</button>
+                <span id="wpm-badge" class="wpm-badge">120 WPM</span>
+                <button id="btn-wpm-faster" type="button" class="ctrl-btn ctrl-btn-sm">+</button>
+              </div>
+
+              <div class="transport-group">
+                <button id="btn-prev-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏮</button>
+                <button id="btn-prev-word" type="button" class="ctrl-btn ctrl-btn-step">◀</button>
+                <button id="btn-play-pause" type="button" class="ctrl-btn ctrl-btn-play">▶</button>
+                <button id="btn-next-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏭</button>
+              </div>
             </div>
 
-            <div class="transport-group">
-              <button id="btn-prev-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏮</button>
-              <button id="btn-prev-word" type="button" class="ctrl-btn ctrl-btn-step">◀</button>
-              <button id="btn-play-pause" type="button" class="ctrl-btn ctrl-btn-play">▶</button>
-              <button id="btn-next-word" type="button" class="ctrl-btn ctrl-btn-step">▶</button>
-              <button id="btn-next-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏭</button>
-            </div>
+            <button id="btn-next-word" type="button" class="ctrl-btn ctrl-btn-next-word">▶</button>
           </div>
         </footer>
 
