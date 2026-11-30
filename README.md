@@ -1,10 +1,8 @@
 # SlowRead
 
-A calm, distraction-free **RSVP (Rapid Serial Visual Presentation) Progressive Web App** designed for **kids, beginner readers, and readers with dyslexia (Legasthenie / LRS)** — as well as anyone who wants to read one word at a time at their own pace on phones and tablets (optimized for landscape mode).
+A calm, distraction-free **RSVP (Rapid Serial Visual Presentation) Web App** which allows extremely slow speeds and huge fonts for **kids, beginner readers, and readers with dyslexia (Legasthenie / LRS)** — as well as anyone who wants to read one word at a time at their own pace on phones and tablets (also works in landscape mode).
 
 **Live App:** https://silidev.github.io/SlowRead/
-
-> **Kurzbeschreibung (Deutsch):** SlowRead ist eine kostenlose, offlinefähige Lese-App (PWA) für **Kinder**, **Leseanfänger** und Menschen mit **Legasthenie (LRS)**. Sie zeigt jeweils ein einzelnes Wort ruhig in der Bildschirmmitte an – bis hinunter zu **1 Wort pro Minute** oder komplett **manuell Wort für Wort** per Tippen.
 
 ## Why SlowRead? (Kids & Dyslexia / Kinder & Legasthenie)
 Most RSVP apps are built purely for high-speed reading. SlowRead focuses on calm, accessible reading support:
