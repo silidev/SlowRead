@@ -15,6 +15,7 @@
 - Manual stepping rolling WPM (`src/engine/manualPace.ts`): computed over `manualWpmWindowSec` (`5–300 s`, default `30 s`), configured under `#settings-advanced`, shown in `#manual-wpm-badge` while paused; cleared on play or book switch.
 - Next-word button (`#btn-next-word` / `.ctrl-btn-next-word`): must remain 2× size (`112×92 px`, compact landscape `104×76 px`) and anchored flush right in `.controls-row`.
 - Auto-shrink (`src/ui/fitText.ts`): shrinks long words to prevent clipping; with ORP enabled (`grid-template-columns: 1fr auto 1fr`), both halves must fit inside `50%` of usable stage width.
+- Android standalone PWA viewport: do not use `100dvh` on `#app` or `.reader-shell` (Chromium WebAPKs can compute `100dvh` taller than the visible window above the 3-button nav bar, clipping the bottom controls). Keep `#app` as `position: fixed; inset: 0; height: 100%` and `.reader-shell` as `height: 100%`.
 
 ## Persistence
 - IndexedDB: DB `slowread-db`, store `books` (`src/storage/db.ts`) — stores books and `currentIndex`.
