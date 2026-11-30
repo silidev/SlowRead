@@ -5,6 +5,7 @@
 - GitHub repo: `https://github.com/silidev/SlowRead` (public, `gh` account `silidev`)
 - Live PWA: `https://silidev.github.io/SlowRead/`
 - Deployment: GitHub Actions `.github/workflows/deploy.yml` on push to `main` (`build_type: workflow`; `vite.config.ts` uses `base: './'`).
+- Always push to `origin/main` after every change, because testing takes place in the published live PWA.
 
 ## Product & UX Invariants
 - Public repo: all tracked files/docs/comments in English; app UI is bilingual DE/EN (`auto`, `de`, `en` in `src/i18n/`).
