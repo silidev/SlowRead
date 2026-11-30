@@ -14,7 +14,8 @@ export const EN_STRINGS = {
   faster: 'Faster',
   wpmUnit: 'WPM',
   emptyTitle: 'Welcome to SlowRead',
-  emptyHint: 'Add a text or book in your library to start reading word by word.',
+  emptyHint:
+    'Calm word-by-word reading for kids, dyslexia, and focused reading. Add a text in your library to begin.',
   openLibrary: 'Open Library',
   addSampleText: 'Load Sample Text',
   wordProgress: 'Word {current} / {total} ({percent}%)',

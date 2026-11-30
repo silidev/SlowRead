@@ -11,7 +11,7 @@ export default defineConfig({
         name: 'SlowRead — Word-by-Word RSVP Reader',
         short_name: 'SlowRead',
         description:
-          'Calm, kid-friendly RSVP reader from 1 WPM to speed reading, with manual word-by-word stepping.',
+          'Calm, kid-friendly RSVP reader for children, dyslexia (Legasthenie), and focused reading — from 1 WPM to speed reading, with manual word-by-word stepping.',
         theme_color: '#12141a',
         background_color: '#12141a',
         display: 'standalone',

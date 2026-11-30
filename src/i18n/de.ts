@@ -16,7 +16,8 @@ export const DE_STRINGS: Record<TranslationKey, string> = {
   faster: 'Schneller',
   wpmUnit: 'WPM',
   emptyTitle: 'Willkommen bei SlowRead',
-  emptyHint: 'Füge in der Bibliothek einen Text hinzu, um Wort für Wort zu lesen.',
+  emptyHint:
+    'Ruhiges Wort-für-Wort-Lesen für Kinder, Leseanfänger und bei Legasthenie. Füge in der Bibliothek einen Text hinzu, um zu starten.',
   openLibrary: 'Bibliothek öffnen',
   addSampleText: 'Beispieltext laden',
   wordProgress: 'Wort {current} / {total} ({percent} %)',
