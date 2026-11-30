@@ -1,0 +1,23 @@
+{
+  "name": "slowread",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Kid-friendly RSVP speed & slow reading PWA optimized for phones and tablets",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.0.5"
+  }
+}
