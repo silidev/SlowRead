@@ -152,6 +152,23 @@ export function openSettingsModal(
         </div>
       </section>
 
+      <details id="settings-advanced" class="settings-section settings-advanced">
+        <summary class="settings-section-title settings-advanced-summary">${translate(lang, 'sectionAdvanced')}</summary>
+        <div class="settings-advanced-body">
+          <label class="toggle-row">
+            <input id="setting-show-manual-wpm" type="checkbox" ${state.showManualWpm ? 'checked' : ''} />
+            <span>${translate(lang, 'showManualWpmLabel')}</span>
+          </label>
+
+          <div class="setting-block">
+            <label class="setting-label" for="setting-manual-wpm-window">${translate(lang, 'manualWpmWindowLabel')}</label>
+            <input id="setting-manual-wpm-window" class="full-slider" type="range" min="5" max="300" step="5" value="${state.manualWpmWindowSec}" />
+            <div id="setting-manual-wpm-window-value" class="slider-value-under">${state.manualWpmWindowSec} s</div>
+            <p class="setting-hint">${translate(lang, 'manualWpmWindowHint')}</p>
+          </div>
+        </div>
+      </details>
+
       <section class="settings-section">
         <h3 class="settings-section-title">${translate(lang, 'sectionBackup')}</h3>
         <div class="backup-actions">
@@ -236,6 +253,18 @@ export function openSettingsModal(
   q<HTMLSelectElement>('#setting-language').addEventListener('change', (e) => {
     update({ language: (e.target as HTMLSelectElement).value as LanguageSetting });
     closeModal();
+  });
+
+  q<HTMLInputElement>('#setting-show-manual-wpm').addEventListener('change', (e) => {
+    update({ showManualWpm: (e.target as HTMLInputElement).checked });
+  });
+
+  const mwSlider = q<HTMLInputElement>('#setting-manual-wpm-window');
+  const mwValue = q('#setting-manual-wpm-window-value');
+  mwSlider.addEventListener('input', () => {
+    const val = Number(mwSlider.value);
+    mwValue.textContent = `${val} s`;
+    update({ manualWpmWindowSec: val });
   });
 
   q('#btn-download-backup').addEventListener('click', () => {

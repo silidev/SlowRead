@@ -29,6 +29,7 @@ export class ReaderView {
   private readonly emptyEl: HTMLElement;
   private readonly titleEl: HTMLElement;
   private readonly progressTextEl: HTMLElement;
+  private readonly manualWpmEl: HTMLElement;
   private readonly remainingTextEl: HTMLElement;
   private readonly scrubberEl: HTMLInputElement;
   private readonly thinBarFillEl: HTMLElement;
@@ -105,6 +106,7 @@ export class ReaderView {
             <input id="progress-scrubber" class="progress-scrubber" type="range" min="0" max="0" value="0" aria-label="Reading position" />
             <div class="progress-meta">
               <span id="progress-text"></span>
+              <span id="manual-wpm-badge" class="manual-wpm-badge hidden"></span>
               <span id="remaining-text"></span>
             </div>
           </div>
@@ -140,6 +142,7 @@ export class ReaderView {
     this.emptyEl = this.requireEl('#empty-state');
     this.titleEl = this.requireEl('#reader-book-title');
     this.progressTextEl = this.requireEl('#progress-text');
+    this.manualWpmEl = this.requireEl('#manual-wpm-badge');
     this.remainingTextEl = this.requireEl('#remaining-text');
     this.scrubberEl = this.requireEl<HTMLInputElement>('#progress-scrubber');
     this.thinBarFillEl = this.requireEl('#thin-progress-fill');
@@ -255,6 +258,7 @@ export class ReaderView {
     snapshot: PlayerSnapshot,
     settings: ReaderSettings,
     lang: ResolvedLanguage,
+    manualWpm: number | null = null,
   ): void {
     this.lastSnapshot = snapshot;
     this.lastSettings = settings;
@@ -282,6 +286,7 @@ export class ReaderView {
       this.wordEl.textContent = '';
       this.contextEl.classList.add('hidden');
       this.progressTextEl.textContent = '';
+      this.manualWpmEl.classList.add('hidden');
       this.remainingTextEl.textContent = '';
       this.thinBarFillEl.style.width = '0%';
       this.scrubberEl.max = '0';
@@ -306,6 +311,16 @@ export class ReaderView {
       snapshot.currentIndex >= tokens.length - 1
         ? translate(lang, 'finishedReading')
         : formatRemainingTime(lang, remainingMs);
+
+    if (!snapshot.isPlaying && settings.showManualWpm && manualWpm !== null) {
+      this.manualWpmEl.textContent = translate(lang, 'manualWpmBadge', {
+        wpm: manualWpm,
+        sec: settings.manualWpmWindowSec,
+      });
+      this.manualWpmEl.classList.remove('hidden');
+    } else {
+      this.manualWpmEl.classList.add('hidden');
+    }
 
     this.renderWord(snapshot.currentToken?.text ?? '', settings);
     this.renderContext(tokens, snapshot, settings);

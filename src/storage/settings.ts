@@ -26,6 +26,8 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   resumeBackstep: 1,
   showContextOnPause: true,
   keepScreenAwake: true,
+  showManualWpm: true,
+  manualWpmWindowSec: 30,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -44,6 +46,13 @@ function clampBackstep(value: number): number {
     return DEFAULT_SETTINGS.resumeBackstep;
   }
   return Math.max(0, Math.min(3, Math.round(value)));
+}
+
+export function clampManualWpmWindowSec(seconds: number): number {
+  if (!Number.isFinite(seconds)) {
+    return DEFAULT_SETTINGS.manualWpmWindowSec;
+  }
+  return Math.max(5, Math.min(300, Math.round(seconds)));
 }
 
 export function sanitizeSettings(raw: unknown): ReaderSettings {
@@ -96,6 +105,14 @@ export function sanitizeSettings(raw: unknown): ReaderSettings {
       typeof raw.keepScreenAwake === 'boolean'
         ? raw.keepScreenAwake
         : DEFAULT_SETTINGS.keepScreenAwake,
+    showManualWpm:
+      typeof raw.showManualWpm === 'boolean'
+        ? raw.showManualWpm
+        : DEFAULT_SETTINGS.showManualWpm,
+    manualWpmWindowSec:
+      typeof raw.manualWpmWindowSec === 'number'
+        ? clampManualWpmWindowSec(raw.manualWpmWindowSec)
+        : DEFAULT_SETTINGS.manualWpmWindowSec,
   };
 }
 

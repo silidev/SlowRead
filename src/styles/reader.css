@@ -194,8 +194,49 @@
 .progress-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+.manual-wpm-badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.settings-advanced-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-advanced-summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-advanced-summary::after {
+  content: '▸';
+  font-size: 0.9rem;
+}
+
+.settings-advanced[open] .settings-advanced-summary::after {
+  content: '▾';
+}
+
+.settings-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
 }
 
 .controls-row {

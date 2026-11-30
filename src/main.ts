@@ -5,6 +5,7 @@ import './styles/reader.css';
 import { registerSW } from 'virtual:pwa-register';
 import type { BookRecord, ReaderSettings, RestoreMode, WordToken } from './types';
 import { RsvpPlayer } from './engine/player';
+import { ManualPaceTracker } from './engine/manualPace';
 import { tokenizeText } from './engine/tokenizer';
 import { clampWpm } from './engine/timing';
 import {
@@ -41,6 +42,7 @@ let activeBook: BookRecord | null = null;
 let activeTokens: WordToken[] = [];
 
 const wakeLock = new WakeLockController();
+const manualPace = new ManualPaceTracker();
 
 function applyVisualSettings(current: ReaderSettings): void {
   const html = document.documentElement;
@@ -80,6 +82,9 @@ if (!appRoot) {
 
 const player = new RsvpPlayer(settings, {
   onChange: (snapshot) => {
+    if (snapshot.isPlaying) {
+      manualPace.clear();
+    }
     void wakeLock.setActive(snapshot.isPlaying && settings.keepScreenAwake);
     renderApp();
   },
@@ -94,10 +99,18 @@ const player = new RsvpPlayer(settings, {
   },
 });
 
+function handleManualStepForward(): void {
+  const snapshot = player.getSnapshot();
+  if (snapshot.totalWords > 0 && snapshot.currentIndex < snapshot.totalWords - 1) {
+    manualPace.recordStep(Date.now(), settings.manualWpmWindowSec);
+  }
+  player.stepForward();
+}
+
 const view = new ReaderView(appRoot, {
   onTogglePlay: () => player.toggle(),
   onStepBack: () => player.stepBackward(),
-  onStepForward: () => player.stepForward(),
+  onStepForward: () => handleManualStepForward(),
   onPrevSentence: () => player.prevSentence(),
   onNextSentence: () => player.nextSentence(),
   onSeek: (index) => player.seek(index),
@@ -167,8 +180,11 @@ const view = new ReaderView(appRoot, {
 
 function renderApp(): void {
   const lang = resolveLanguage(settings.language);
+  const manualWpm = settings.showManualWpm
+    ? manualPace.getRollingWpm(Date.now(), settings.manualWpmWindowSec)
+    : null;
   view.applyTranslations(lang);
-  view.render(activeBook, activeTokens, player.getSnapshot(), settings, lang);
+  view.render(activeBook, activeTokens, player.getSnapshot(), settings, lang, manualWpm);
 }
 
 function updateSettings(next: ReaderSettings): void {
@@ -183,6 +199,7 @@ function updateSettings(next: ReaderSettings): void {
 function selectBook(book: BookRecord): void {
   activeBook = book;
   activeTokens = tokenizeText(book.content);
+  manualPace.clear();
   saveActiveBookId(book.id);
   player.load(activeTokens, book.currentIndex);
 }
@@ -219,7 +236,7 @@ function bindKeyboardShortcuts(): void {
       player.stepBackward();
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      player.stepForward();
+      handleManualStepForward();
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       updateSettings({ ...settings, wpm: clampWpm(settings.wpm + computeWpmDelta(settings.wpm, 1)) });

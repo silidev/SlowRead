@@ -38,6 +38,8 @@ export interface ReaderSettings {
   readonly resumeBackstep: number;
   readonly showContextOnPause: boolean;
   readonly keepScreenAwake: boolean;
+  readonly showManualWpm: boolean;
+  readonly manualWpmWindowSec: number;
 }
 
 export interface BackupPayload {
