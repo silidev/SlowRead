@@ -121,13 +121,13 @@ export class ReaderView {
 
               <div class="transport-group">
                 <button id="btn-prev-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏮</button>
-                <button id="btn-prev-word" type="button" class="ctrl-btn ctrl-btn-step">◀</button>
+                <button id="btn-prev-word" type="button" class="ctrl-btn ctrl-btn-step">‹</button>
                 <button id="btn-play-pause" type="button" class="ctrl-btn ctrl-btn-play">▶</button>
                 <button id="btn-next-sentence" type="button" class="ctrl-btn ctrl-btn-sm">⏭</button>
               </div>
             </div>
 
-            <button id="btn-next-word" type="button" class="ctrl-btn ctrl-btn-next-word">▶</button>
+            <button id="btn-next-word" type="button" class="ctrl-btn ctrl-btn-next-word">›</button>
           </div>
         </footer>
 

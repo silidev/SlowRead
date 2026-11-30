@@ -13,13 +13,6 @@
 .reader-topbar,
 .reader-controls {
   z-index: 10;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.reader-shell.is-playing .reader-topbar,
-.reader-shell.is-playing .reader-controls {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .reader-topbar {
@@ -300,7 +293,8 @@
 .ctrl-btn-step {
   min-width: 54px;
   min-height: 48px;
-  font-size: 1.2rem;
+  font-size: 1.65rem;
+  line-height: 1;
   background: var(--surface-elevated);
 }
 
@@ -309,7 +303,8 @@
   margin-left: auto;
   min-width: 112px;
   min-height: 92px;
-  font-size: 2rem;
+  font-size: 2.5rem;
+  line-height: 1;
   border-radius: 16px;
   background: var(--surface-elevated);
   border: 2px solid var(--accent);
@@ -556,7 +551,7 @@
   .ctrl-btn-next-word {
     min-width: 104px;
     min-height: 76px;
-    font-size: 1.85rem;
+    font-size: 2.2rem;
   }
 
   .ctrl-btn-play {
