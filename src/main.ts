@@ -33,8 +33,20 @@ import { ReaderView } from './ui/readerView';
 import { openLibraryModal } from './ui/libraryModal';
 import { openSettingsModal } from './ui/settingsModal';
 import { WakeLockController } from './ui/wakeLock';
+import { checkForPwaUpdate, createBrowserPwaUpdateEnv } from './pwa/updater';
 
-registerSW({ immediate: true });
+let swRegistration: ServiceWorkerRegistration | undefined;
+const updateSW = registerSW({
+  immediate: true,
+  onRegisteredSW(_swUrl, registration) {
+    swRegistration = registration;
+  },
+});
+
+const pwaUpdateEnv = createBrowserPwaUpdateEnv(
+  () => swRegistration,
+  () => updateSW(true),
+);
 
 let settings: ReaderSettings = loadSettings();
 let books: BookRecord[] = [];
@@ -171,6 +183,7 @@ const view = new ReaderView(appRoot, {
         }
         return books.length;
       },
+      onCheckPwaUpdate: () => checkForPwaUpdate(pwaUpdateEnv),
     });
   },
   onLoadSample: () => {

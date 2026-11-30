@@ -9,12 +9,14 @@ import type {
 import { MAX_WPM, MIN_WPM } from '../engine/timing';
 import { translate } from '../i18n';
 import { parseBackupJson } from '../storage/backup';
+import type { PwaUpdateOutcome } from '../pwa/updater';
 import { showChoiceModal } from './confirmModal';
 
 export interface SettingsModalCallbacks {
   readonly onUpdateSettings: (next: ReaderSettings) => void;
   readonly onDownloadBackup: () => void;
   readonly onRestoreBackup: (jsonText: string, mode: RestoreMode) => Promise<number>;
+  readonly onCheckPwaUpdate: () => Promise<PwaUpdateOutcome>;
 }
 
 export function openSettingsModal(
@@ -180,6 +182,14 @@ export function openSettingsModal(
         </div>
         <p id="backup-status" class="setting-hint hidden"></p>
       </section>
+
+      <section class="settings-section">
+        <h3 class="settings-section-title">${translate(lang, 'sectionApp')}</h3>
+        <div class="backup-actions">
+          <button id="btn-check-update" type="button" class="btn btn-secondary" title="${translate(lang, 'checkForUpdateTooltip')}">↻ ${translate(lang, 'checkForUpdate')}</button>
+        </div>
+        <p id="pwa-update-status" class="setting-hint hidden"></p>
+      </section>
     </div>
   `;
 
@@ -302,6 +312,39 @@ export function openSettingsModal(
     } finally {
       restoreInput.value = '';
     }
+  });
+
+  const updateBtn = q<HTMLButtonElement>('#btn-check-update');
+  const updateStatusEl = q('#pwa-update-status');
+  updateBtn.addEventListener('click', async () => {
+    updateBtn.disabled = true;
+    updateStatusEl.textContent = translate(lang, 'updateChecking');
+    updateStatusEl.className = 'setting-hint';
+
+    const outcome = await callbacks.onCheckPwaUpdate();
+    switch (outcome.status) {
+      case 'updated':
+        updateStatusEl.textContent = translate(lang, 'updateApplying');
+        updateStatusEl.className = 'setting-hint';
+        return;
+      case 'up-to-date':
+        updateStatusEl.textContent = translate(lang, 'updateUpToDate');
+        updateStatusEl.className = 'setting-hint';
+        break;
+      case 'offline':
+        updateStatusEl.textContent = translate(lang, 'updateOffline');
+        updateStatusEl.className = 'form-error';
+        break;
+      case 'unsupported':
+        updateStatusEl.textContent = translate(lang, 'updateUnsupported');
+        updateStatusEl.className = 'setting-hint';
+        break;
+      case 'error':
+        updateStatusEl.textContent = translate(lang, 'updateError', { reason: outcome.reason });
+        updateStatusEl.className = 'form-error';
+        break;
+    }
+    updateBtn.disabled = false;
   });
 
   backdrop.addEventListener('click', (event) => {

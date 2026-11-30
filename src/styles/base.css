@@ -57,6 +57,11 @@ body {
   transform: scale(0.97);
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .btn-sm {
   min-height: 36px;
   padding: 0.35rem 0.75rem;
