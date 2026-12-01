@@ -54,8 +54,6 @@ export class RsvpPlayer {
     }
     if (this.currentIndex >= this.tokens.length - 1) {
       this.currentIndex = 0;
-    } else if (this.settings.resumeBackstep > 0 && this.currentIndex > 0) {
-      this.currentIndex = Math.max(0, this.currentIndex - this.settings.resumeBackstep);
     }
 
     this.isPlaying = true;

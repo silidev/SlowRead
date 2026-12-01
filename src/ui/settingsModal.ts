@@ -94,16 +94,6 @@ export function openSettingsModal(
           <span>${translate(lang, 'rampUpLabel')}</span>
         </label>
 
-        <div class="setting-row-inline">
-          <label class="setting-label" for="setting-backstep">${translate(lang, 'resumeBackstepLabel')}</label>
-          <select id="setting-backstep" class="select-input">
-            <option value="0" ${state.resumeBackstep === 0 ? 'selected' : ''}>0</option>
-            <option value="1" ${state.resumeBackstep === 1 ? 'selected' : ''}>1</option>
-            <option value="2" ${state.resumeBackstep === 2 ? 'selected' : ''}>2</option>
-            <option value="3" ${state.resumeBackstep === 3 ? 'selected' : ''}>3</option>
-          </select>
-        </div>
-
         <label class="toggle-row">
           <input id="setting-context" type="checkbox" ${state.showContextOnPause ? 'checked' : ''} />
           <span>${translate(lang, 'contextOnPauseLabel')}</span>
@@ -244,9 +234,6 @@ export function openSettingsModal(
   });
   q<HTMLInputElement>('#setting-rampup').addEventListener('change', (e) => {
     update({ rampUpEnabled: (e.target as HTMLInputElement).checked });
-  });
-  q<HTMLSelectElement>('#setting-backstep').addEventListener('change', (e) => {
-    update({ resumeBackstep: Number((e.target as HTMLSelectElement).value) });
   });
   q<HTMLInputElement>('#setting-context').addEventListener('change', (e) => {
     update({ showContextOnPause: (e.target as HTMLInputElement).checked });

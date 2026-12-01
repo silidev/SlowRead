@@ -35,7 +35,6 @@ export interface ReaderSettings {
   readonly orpEnabled: boolean;
   readonly punctuationPauses: boolean;
   readonly rampUpEnabled: boolean;
-  readonly resumeBackstep: number;
   readonly showContextOnPause: boolean;
   readonly keepScreenAwake: boolean;
   readonly showManualWpm: boolean;

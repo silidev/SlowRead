@@ -46,7 +46,6 @@ describe('RsvpPlayer', () => {
         wordLengthWeight: 0,
         punctuationPauses: false,
         rampUpEnabled: false,
-        resumeBackstep: 0,
       },
       { onChange: () => {} },
     );
@@ -68,6 +67,12 @@ describe('RsvpPlayer', () => {
     vi.advanceTimersByTime(3000);
     assertEquals(player.getSnapshot().currentIndex, 1, {
       testName: 'stays paused after pause()',
+      filePath: FILE_PATH,
+    });
+
+    player.play();
+    assertEquals(player.getSnapshot().currentIndex, 1, {
+      testName: 'resumes directly at paused word without stepping back',
       filePath: FILE_PATH,
     });
   });

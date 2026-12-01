@@ -78,7 +78,6 @@ export const EN_STRINGS = {
   orpLabel: 'Highlight anchor letter (ORP)',
   punctuationLabel: 'Extra pauses at punctuation & paragraphs',
   rampUpLabel: 'Gentle ramp-up after play',
-  resumeBackstepLabel: 'Step back on resume (words)',
   contextOnPauseLabel: 'Show current sentence when paused',
   wakeLockLabel: 'Keep screen awake while reading',
   downloadBackup: 'Download Backup (.json)',

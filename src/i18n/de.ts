@@ -80,7 +80,6 @@ export const DE_STRINGS: Record<TranslationKey, string> = {
   orpLabel: 'Ankerbuchstaben markieren (ORP)',
   punctuationLabel: 'Zusatzpausen bei Satzzeichen & Absätzen',
   rampUpLabel: 'Sanftes Anlaufen nach Start',
-  resumeBackstepLabel: 'Rücksprung bei Fortsetzen (Wörter)',
   contextOnPauseLabel: 'Aktuellen Satz bei Pause anzeigen',
   wakeLockLabel: 'Bildschirm beim Lesen wach halten',
   downloadBackup: 'Backup herunterladen (.json)',

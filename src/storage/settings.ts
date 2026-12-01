@@ -23,7 +23,6 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   orpEnabled: true,
   punctuationPauses: true,
   rampUpEnabled: true,
-  resumeBackstep: 1,
   showContextOnPause: true,
   keepScreenAwake: true,
   showManualWpm: true,
@@ -39,13 +38,6 @@ function clampFontSize(size: number): number {
     return DEFAULT_SETTINGS.fontSizePx;
   }
   return Math.max(24, Math.min(140, Math.round(size)));
-}
-
-function clampBackstep(value: number): number {
-  if (!Number.isFinite(value)) {
-    return DEFAULT_SETTINGS.resumeBackstep;
-  }
-  return Math.max(0, Math.min(3, Math.round(value)));
 }
 
 export function clampManualWpmWindowSec(seconds: number): number {
@@ -93,10 +85,6 @@ export function sanitizeSettings(raw: unknown): ReaderSettings {
       typeof raw.rampUpEnabled === 'boolean'
         ? raw.rampUpEnabled
         : DEFAULT_SETTINGS.rampUpEnabled,
-    resumeBackstep:
-      typeof raw.resumeBackstep === 'number'
-        ? clampBackstep(raw.resumeBackstep)
-        : DEFAULT_SETTINGS.resumeBackstep,
     showContextOnPause:
       typeof raw.showContextOnPause === 'boolean'
         ? raw.showContextOnPause
