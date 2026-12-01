@@ -1,3 +1,5 @@
+import '@fontsource/opendyslexic/400.css';
+import '@fontsource/opendyslexic/700.css';
 import './styles/themes.css';
 import './styles/base.css';
 import './styles/reader.css';
@@ -201,12 +203,16 @@ function renderApp(): void {
 }
 
 function updateSettings(next: ReaderSettings): void {
+  const fontChanged = next.fontFamily !== settings.fontFamily;
   settings = next;
   saveSettings(settings);
   applyVisualSettings(settings);
   player.updateSettings(settings);
   void wakeLock.setActive(player.getSnapshot().isPlaying && settings.keepScreenAwake);
   renderApp();
+  if (fontChanged && 'fonts' in document) {
+    void document.fonts.ready.then(() => view.refitCurrentWord());
+  }
 }
 
 function selectBook(book: BookRecord): void {
@@ -272,6 +278,10 @@ async function bootstrap(): Promise<void> {
     selectBook(initialBook);
   } else {
     renderApp();
+  }
+
+  if ('fonts' in document) {
+    void document.fonts.ready.then(() => view.refitCurrentWord());
   }
 }
 
