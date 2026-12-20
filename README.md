@@ -22,3 +22,6 @@ npm run dev
 npm test
 npm run build
 ```
+
+## More Tools
+- Browse all my open-source web, Windows & Antigravity tools at [silidev.github.io](https://silidev.github.io/).
